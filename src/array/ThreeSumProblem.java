@@ -33,7 +33,7 @@ public class ThreeSumProblem {
              */
             List<List<Integer>> temp = twoSum(arr, -arr[i], i + 1);
             for (List<Integer> list : temp) {
-                list.addFirst(arr[i]);
+//                list.addFirst(arr[i]);
                 triplets.add(list);
             }
 

@@ -55,7 +55,6 @@ public class BinaryTree {
         return Math.max(hl, hr) + 1;
     }
 
-
     private static Node xParent, yParent;
     private static int xLevel, yLevel;
 

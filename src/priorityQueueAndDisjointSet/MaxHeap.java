@@ -26,7 +26,6 @@ public class MaxHeap {
         a[j] = temp;
     }
 
-
     //TC: 0(logn)
     public void insert(int e) {
         if (size == capacity) return;
