@@ -11,32 +11,64 @@ import template.Node;
 public class BinarySearchTree {
 
     public static void main(String[] args) {
-        Node n1 = new Node(8);
-        Node n2 = new Node(3);
-        Node n3 = new Node(10);
-        Node n4 = new Node(1);
-        Node n5 = new Node(6);
-        Node n6 = new Node(14);
-        Node n7 = new Node(4);
-        Node n8 = new Node(7);
-
-        n1.left = n2;
-        n1.right = n3;
-        n2.left = n4;
-        n2.right = n5;
-        n3.right = n6;
-        n5.left = n7;
-        n5.right = n8;
+//        Node n1 = new Node(8);
+//        Node n2 = new Node(3);
+//        Node n3 = new Node(10);
+//        Node n4 = new Node(1);
+//        Node n5 = new Node(6);
+//        Node n6 = new Node(14);
+//        Node n7 = new Node(4);
+//        Node n8 = new Node(7);
+//
+//        n1.left = n2;
+//        n1.right = n3;
+//        n2.left = n4;
+//        n2.right = n5;
+//        n3.right = n6;
+//        n5.left = n7;
+//        n5.right = n8;
 
 //        printInorder(n1);
 //        System.out.println();
 //        insertIntoBST(n1, 5);
 //        printInorder(n1);
 
-        printInorder(n1);
-        System.out.println();
-        n1 = deleteInABST(n1, 6);
-        printInorder(n1);
+//        printInorder(n1);
+//        System.out.println();
+//        n1 = deleteInABST(n1, 6);
+//        printInorder(n1);
+
+        Node root = new Node(15);
+        Node n1 = new Node(10);
+        Node n2 = new Node(20);
+        Node n3 = new Node(8);
+        Node n4 = new Node(12);
+        Node n5 = new Node(16);
+        Node n6 = new Node(25);
+        Node n7 = new Node(11);
+        Node n8 = new Node(13);
+        Node n9 = new Node(24);
+        Node n10 = new Node(14);
+
+        root.left = n1;
+        root.right = n2;
+        n1.left = n3;
+        n1.right = n4;
+        n4.left = n7;
+        n4.right = n8;
+        n8.right = n10;
+        n2.left = n5;
+        n2.right = n6;
+        n6.left = n9;
+
+//        printInorder(root);
+
+        Node inorderPredecessor = inOrderPredecessor(root, 10, null);
+        if (inorderPredecessor == null) {
+            System.out.println("Predecessor is null");
+        } else {
+            System.out.println(inorderPredecessor.data);
+        }
     }
 
     static void printInorder(Node root) {
@@ -112,6 +144,51 @@ public class BinarySearchTree {
             temp = temp.left;
         }
         return temp;
+    }
+
+    // Note: We can also do a pre-order traversal and check if the array is sorted then its valid BST
+    // A tree is valid BST if the data are sorted
+    static boolean checkIfTreeIsBST(Node root) {
+        return validateBst(root, Integer.MIN_VALUE, Integer.MAX_VALUE);
+    }
+
+    static boolean validateBst(Node root, int min, int max) {
+        if (root == null) return true;
+        if (root.data <= min || root.data >= max) {
+            return false;
+        }
+        return validateBst(root.getLeft(), min, root.data)
+                && validateBst(root.getRight(), root.data, max);
+
+    }
+
+    /**
+     * If left present: Find the largest on left
+     * else find which node sent this node to right.
+     */
+    static Node inOrderPredecessor(Node root, int key, Node predecessor) {
+        if (root == null) return null;
+
+        if (root.data > key) {  // traversing to the left
+            return inOrderPredecessor(root.left, key, predecessor);
+        } else if (root.data < key) { // traversing to right
+            predecessor = root;
+            return inOrderPredecessor(root.right, key, predecessor);
+        } else {
+            if (root.left == null) {
+                return predecessor;
+            } else {
+                return findLargest(root.left);
+            }
+        }
+    }
+    // 8, 10, 12, 15, 16, 20, 25
+
+    static Node findLargest(Node root) {
+        while (root.getRight() != null) {
+            root = root.getRight();
+        }
+        return root;
     }
 
 }
