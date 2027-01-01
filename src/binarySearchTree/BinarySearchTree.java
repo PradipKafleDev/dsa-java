@@ -2,6 +2,8 @@ package binarySearchTree;
 
 import template.Node;
 
+import java.util.ArrayDeque;
+
 /**
  * Introduction to BST
  * 1. All nodes of left subtree are less than the root node
@@ -61,14 +63,22 @@ public class BinarySearchTree {
         n2.right = n6;
         n6.left = n9;
 
+//        int[] arr = {1, 3, 4, 5, 6, 8, 9};
+//        Node arrToTree = convertSortedArrayIntoBalancedBST(arr, 0, arr.length - 1);
+//        printInorderIterative(arrToTree);
+
+        int[] arr = {8, 5, 1, 7, 10, 12};
+        Node arrToTree = convertBSTFromGivePreOrderTraversal(arr, 0, arr.length - 1);
+        printInorderIterative(arrToTree);
+
 //        printInorder(root);
 
-        Node inorderPredecessor = inOrderPredecessor(root, 10, null);
-        if (inorderPredecessor == null) {
-            System.out.println("Predecessor is null");
-        } else {
-            System.out.println(inorderPredecessor.data);
-        }
+//        Node inorderPredecessor = inOrderPredecessor(root, 10, null);
+//        if (inorderPredecessor == null) {
+//            System.out.println("Predecessor is null");
+//        } else {
+//            System.out.println(inorderPredecessor.data);
+//        }
     }
 
     static void printInorder(Node root) {
@@ -188,6 +198,67 @@ public class BinarySearchTree {
         while (root.getRight() != null) {
             root = root.getRight();
         }
+        return root;
+    }
+
+    /**
+     * Iterative Inorder Traversal
+     * step 1: Go to the left until find null and push into the stack
+     * step 2: When curr == null, pop from stack and make curr = pop.right
+     */
+    static void printInorderIterative(Node root) {
+        if (root == null) return;
+        ArrayDeque<Node> stack = new ArrayDeque<>();
+        Node curr = root;
+
+        while (!stack.isEmpty() || curr != null) {
+            while (curr != null) {
+                stack.push(curr);
+                curr = curr.left;
+            }
+
+            Node popped = stack.pop();
+            System.out.print(popped.data + " --> ");
+            curr = popped.right;
+        }
+    }
+
+
+    static void printPreOrderIterative(Node root){
+        if(root == null) return;
+        ArrayDeque<Node> stack = new ArrayDeque<>();
+        Node curr = root;
+
+        while (!stack.isEmpty() || curr != null){
+            while (curr != null){
+                System.out.print(curr.data + " --> ");
+                stack.push(curr);
+                curr = curr.left;
+            }
+            Node popped = stack.pop();
+            curr = popped.right;
+        }
+
+    }
+
+    static Node convertSortedArrayIntoBalancedBST(int[] arr, int l, int r) {
+        if (l > r) return null;
+        int m = (l + r) / 2;
+        Node root = new Node(arr[m]);
+        root.left = convertSortedArrayIntoBalancedBST(arr, l, m - 1);
+        root.right = convertSortedArrayIntoBalancedBST(arr, m + 1, r);
+        return root;
+    }
+
+    static Node convertBSTFromGivePreOrderTraversal(int[] arr, int left, int right) {
+        if (left > right) return null;
+        Node root = new Node(arr[left]);
+        int i = left + 1;
+        for(; i <= right; i++){
+            if(arr[i] > arr[left]) break;
+        }
+        root.left = convertBSTFromGivePreOrderTraversal(arr, left + 1, i -1);
+        root.right = convertBSTFromGivePreOrderTraversal(arr, i, right);
         return root;
     }
 
